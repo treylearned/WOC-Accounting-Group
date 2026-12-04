@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn about the current investment research request process and how customers can submit research inquiries.">
+  <title>Investment Research Request Center | Finance</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root { --primary: #17365d; --secondary: #e9f1f8; --accent: #155e75; --text: #253342; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.6; color: var(--text); background-color: #ffffff; }
+    .navbar { background-color: var(--primary); }
+    .navbar-brand, .navbar .nav-link { color: white; }
+    .navbar .nav-link:hover, .navbar .nav-link:focus { color: #d4e8fa; text-decoration: underline; }
+    .hero { background: linear-gradient(135deg, #17365d, #245b80); color: white; padding: 90px 0; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: bold; }
+    .btn-primary { background-color: var(--primary); border-color: var(--primary); }
+    .btn-primary:hover { background-color: #285786; border-color: #285786; }
+    .hero .btn { background-color: white; color: var(--primary); font-weight: bold; }
+    .hero .btn:hover { background-color: #e9f1f8; }
+    section { padding: 65px 0; }
+    .section-heading { color: var(--primary); font-weight: bold; margin-bottom: 25px; }
+    .light-section { background-color: #f3f6f9; }
+    .process-card { background: white; padding: 25px; border-radius: 10px; border: 1px solid #dce4ec; height: 100%; }
+    .process-card h3 { color: var(--primary); font-size: 1.25rem; }
+    .status { font-weight: bold; color: #155e75; }
+    .notice { background-color: var(--secondary); border-left: 5px solid var(--accent); padding: 20px; border-radius: 5px; }
+    footer { background-color: var(--primary); color: white; padding: 35px 0; }
+    footer a { color: white; }
+    footer a:hover { color: #d4e8fa; }
+    :focus-visible { outline: 3px solid #e6a23c; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#home">Finance Research Center</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavigation">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#updates">Process Updates</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <main>
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+      <div class="container text-center">
+        <h1>Investment Research Request Center</h1>
+        <p class="lead mt-3">Helping customers request investment research and connect with our finance research team.</p>
+        <p class="mb-4">Our current process relies on manual communication and tracking to manage research inquiries.</p>
+        <a href="#contact" class="btn btn-lg">Submit a Research Request</a>
+      </div>
+    </header>
+    <!-- About the Process Section -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-heading text-center">About the Process</h2>
+        <p class="text-center mb-5">Customers use our investment research request process to ask questions about stocks, market trends, industry performance, and other investment-related topics. Our finance team reviews these requests and provides research information to help customers make more informed decisions.</p>
+        <div class="row g-4">
+          <div class="col-md-4"><div class="process-card"><h3>1. Submit a Request</h3><p>Customers contact the finance team through email or direct communication to explain the investment research they need.</p></div></div>
+          <div class="col-md-4"><div class="process-card"><h3>2. Manual Review</h3><p>A team member reviews the inquiry and manually records the request. Requests may be tracked through emails or spreadsheets.</p></div></div>
+          <div class="col-md-4"><div class="process-card"><h3>3. Research and Follow-Up</h3><p>The finance team completes the research and contacts the customer with findings. Customers may need to reach out again to receive status updates.</p></div></div>
+        </div>
+        <div class="notice mt-5"><h3 class="h5">Current Process Challenge</h3><p class="mb-0">Because requests are handled manually, there is no centralized system for tracking progress, assigning responsibilities, or providing automatic updates. This can lead to delays, duplicate requests, and communication gaps.</p></div>
+      </div>
+    </section>
+    <!-- Process Updates Section -->
+    <section id="updates" class="light-section">
+      <div class="container">
+        <h2 class="section-heading text-center">Current Process Information</h2>
+        <p class="text-center mb-4">The following table shows examples of how research requests are currently tracked manually.</p>
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped bg-white">
+            <caption>Sample request records for demonstration only. These are not live customer requests.</caption>
+            <thead class="table-dark"><tr><th scope="col">Request ID</th><th scope="col">Research Topic</th><th scope="col">Date Received</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td>REQ-001</td><td>Technology Stock Analysis</td><td>October 20, 2026</td><td>Under Review</td></tr>
+              <tr><td>REQ-002</td><td>Energy Sector Performance</td><td>October 22, 2026</td><td>In Progress</td></tr>
+              <tr><td>REQ-003</td><td>Market Risk Research</td><td>October 24, 2026</td><td>Pending</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small mt-3"><strong>Important:</strong> Status information is manually maintained. Customers currently do not have access to real-time request tracking.</p>
+        <div class="notice mt-4"><h3 class="h5">How to Check Your Request</h3><p class="mb-0">Customers should contact the finance team directly to request an update. Response times may vary depending on the complexity of the research and the number of pending inquiries.</p></div>
+      </div>
+    </section>
+    <!-- Contact and Demonstration Form Section -->
+    <section id="contact">
+      <div class="container"><div class="row justify-content-center"><div class="col-lg-8">
+        <h2 class="section-heading text-center">Contact the Finance Team</h2>
+        <p class="text-center">Use this sample form to see how customers could provide investment research request details. The current process still requires manual submission and follow-up.</p>
+        <div class="notice mb-4"><strong>Demonstration form:</strong> This form does not send, save, or track requests. Please do not enter real personal or confidential financial information.</div>
+        <form id="researchForm">
+          <div class="mb-3"><label for="customerName" class="form-label">Customer Name</label><input type="text" class="form-control" id="customerName" autocomplete="name" required></div>
+          <div class="mb-3"><label for="customerEmail" class="form-label">Email Address</label><input type="email" class="form-control" id="customerEmail" autocomplete="email" required></div>
+          <div class="mb-3"><label for="researchTopic" class="form-label">Research Topic</label><select class="form-select" id="researchTopic" required><option value="">Select a topic</option><option>Stock Analysis</option><option>Industry Research</option><option>Market Trends</option><option>Investment Risk</option><option>Other Research</option></select></div>
+          <div class="mb-3"><label for="requestDetails" class="form-label">Research Request Details</label><textarea class="form-control" id="requestDetails" rows="4" required></textarea></div>
+          <button type="submit" class="btn btn-primary">Preview Request Submission</button>
+          <div id="formMessage" class="mt-3" role="status" aria-live="polite"></div>
+        </form>
+      </div></div></div>
+    </section>
+  </main>
+  <!-- Footer Section -->
+  <footer><div class="container text-center">
+    <h2 class="h5">Finance Research Center</h2>
+    <p>Supporting customers with investment research and financial market information.</p>
+    <p>Contact: Finance Research Team</p>
+    <p class="small">For demonstration purposes only. This website does not provide personalized financial advice or process real requests.</p>
+    <p class="mb-0">&copy; <span id="currentYear"></span> Finance Research Center. All rights reserved.</p>
+  </div></footer>
+  <!-- Bootstrap JavaScript Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Client-Side JavaScript -->
+  <script>
+    // Display the current year automatically
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+    // Demonstrate a form submission without sending data
+    document.getElementById("researchForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      if (!this.checkValidity()) { this.reportValidity(); return; }
+      const message = document.getElementById("formMessage");
+      message.textContent = "Demo complete. Your request was not submitted or saved. In the current process, a team member would manually review and track your inquiry.";
+      message.className = "alert alert-info mt-3";
+      this.reset();
+    });
+  </script>
+</body>
+</html>
