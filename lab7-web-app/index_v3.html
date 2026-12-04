@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Submit and track investment research requests through a simple online workflow.">
+  <title>Investment Research Request Center | Finance</title>
+  <!-- Bootstrap 5 for responsive navigation, layout, forms, and tables -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Replace this demonstration palette with approved company brand colors before launch. */
+    :root { --navy: #17365d; --blue: #245b80; --ink: #253342; --pale: #f3f6f9; }
+    html { scroll-behavior: smooth; }
+    body { font: 16px/1.6 Arial, Helvetica, sans-serif; color: var(--ink); }
+    section { padding: 64px 0; }
+    .navbar, footer { background: var(--navy); }
+    .navbar-brand, .navbar .nav-link, footer, footer a { color: #fff; }
+    .navbar .nav-link:hover, .navbar .nav-link:focus, footer a:hover { color: #d4e8fa; text-decoration: underline; }
+    .hero { color: white; background: linear-gradient(135deg, var(--navy), var(--blue)); padding: 88px 0; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; }
+    .section-heading { color: var(--navy); font-weight: 700; margin-bottom: 24px; }
+    .light-section { background: var(--pale); }
+    .process-card { border: 1px solid #dce4ec; border-radius: 10px; padding: 24px; height: 100%; background: #fff; }
+    .process-card h3 { color: var(--navy); font-size: 1.2rem; }
+    .notice { background: #e9f1f8; border-left: 5px solid #155e75; padding: 18px; border-radius: 5px; }
+    .btn-primary { background-color: var(--navy); border-color: var(--navy); }
+    .btn-primary:hover { background-color: var(--blue); border-color: var(--blue); }
+    .hero .btn { background: white; color: var(--navy); font-weight: 700; }
+    .hero .btn:hover { background: #e9f1f8; }
+    .workflow { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; padding: 0; list-style: none; }
+    .workflow li { padding: 12px 6px; text-align: center; background: #f1f4f7; border: 2px solid #d2dae2; border-radius: 8px; font-size: .9rem; }
+    .workflow li.complete { background: #e5f3ec; border-color: #25734f; }
+    .workflow li.current { background: #e8f1fb; border-color: #17365d; font-weight: 700; }
+    .request-result { overflow-wrap: anywhere; }
+    .invalid-feedback { display: none; }
+    .is-invalid ~ .invalid-feedback { display: block; }
+    footer { padding: 35px 0; }
+    :focus-visible { outline: 3px solid #a35b00; outline-offset: 3px; }
+    @media (max-width: 575.98px) { .workflow { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <!-- Original feature: responsive navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#home">Finance Research Center</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavigation">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#updates">Process Updates</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Original feature: hero section -->
+    <header id="home" class="hero">
+      <div class="container text-center">
+        <h1>Investment Research Request Center</h1>
+        <p class="lead mt-3">A convenient place to submit investment research inquiries and follow request progress.</p>
+        <p class="mb-4">Explore research topics, submit requests online, and view a clear four-step process.</p>
+        <a href="#contact" class="btn btn-lg">Submit a Research Request</a>
+      </div>
+    </header>
+
+    <!-- Original feature: About the Process, updated to describe the new workflow -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-heading text-center">About the Process</h2>
+        <p class="text-center mb-5">Customers use our investment research request process to ask questions about stocks, market trends, industry performance, and investment risk. Research inquiries are organized into a consistent workflow so the steps are easy to understand.</p>
+        <div class="row g-4">
+          <div class="col-md-4"><div class="process-card"><h3>1. Submit Online</h3><p>Customers select a topic, describe their question, and receive a request ID immediately.</p></div></div>
+          <div class="col-md-4"><div class="process-card"><h3>2. Review and Research</h3><p>Requests follow defined review and research stages, helping customers understand what each status means.</p></div></div>
+          <div class="col-md-4"><div class="process-card"><h3>3. Check Progress</h3><p>Customers enter their request ID to view the locally recorded status and where it falls in the workflow.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- V2 FEATURE PRESERVED: workflow and status lookup -->
+    <section id="updates" class="light-section">
+      <div class="container">
+        <h2 class="section-heading text-center">Process Updates &amp; Request Tracking</h2>
+        <p class="text-center">Follow requests through four clearly defined steps.</p>
+        <ol class="workflow" aria-label="Research request stages">
+          <li>1. Submitted</li><li>2. Under Review</li><li>3. In Progress</li><li>4. Completed</li>
+        </ol>
+        <div class="row g-4 mt-2">
+          <div class="col-lg-7">
+            <div class="process-card">
+              <h3>Look Up a Request</h3>
+              <form id="lookupForm">
+                <label for="lookupId" class="form-label">Your Request ID</label>
+                <div class="input-group mb-3">
+                  <input id="lookupId" class="form-control" placeholder="Example: REQ-001" autocomplete="off" required>
+                  <button class="btn btn-primary" type="submit">Check Status</button>
+                </div>
+              </form>
+              <div id="statusMessage" role="status" aria-live="polite"></div>
+              <div id="statusDetails" class="request-result" hidden>
+                <h4 class="h5">Request Details</h4>
+                <p><strong>ID:</strong> <span id="resultId"></span><br>
+                <strong>Topic:</strong> <span id="resultTopic"></span><br>
+                <strong>Submitted:</strong> <span id="resultDate"></span><br>
+                <strong>Current status:</strong> <span id="resultStatus"></span></p>
+                <ol id="resultWorkflow" class="workflow" aria-label="Status of your request"></ol>
+                <!-- DEMO ONLY: No finance staff or backend exists to update statuses. -->
+                <button type="button" id="advanceButton" class="btn btn-outline-secondary btn-sm">Demo: Advance to Next Stage</button>
+                <p class="small mt-2 mb-0">The advance button simulates workflow updates for the assignment. It does not represent actual completed research.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="notice h-100">
+              <h3 class="h5">Current Information</h3>
+              <p>New submissions receive a request ID and the status <strong>Submitted</strong>. Customers can return to this page to check saved requests from the same browser.</p>
+              <p class="mb-2"><strong>Try it:</strong> Enter REQ-001, REQ-002, or REQ-003, or click a sample request below.</p><p class="mb-0"><strong>Prototype note:</strong> New requests are saved in this browser only. Example requests are preloaded for demonstrations, not real customer records.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRESERVED FEATURE: clickable, realistic demo requests with working status lookups. -->
+        <h3 class="h5 mt-5">Sample Research Requests — Click an ID to Check Its Status</h3>
+        <p>These are realistic fictional examples for this assignment, not real customer data.</p>
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped bg-white">
+            <caption>Preloaded sample requests with live lookup links.</caption>
+            <thead class="table-dark"><tr><th scope="col">Request ID</th><th scope="col">Research Topic</th><th scope="col">Date Received</th><th scope="col">Status</th></tr></thead>
+            <tbody id="sampleRows"></tbody>
+          </table>
+        </div>
+        <h3 class="h5 mt-4">Requests Submitted in This Browser</h3>
+        <p class="small">New requests appear here as soon as you submit them.</p>
+        <div class="table-responsive">
+          <table class="table table-bordered table-striped bg-white">
+            <thead class="table-dark"><tr><th scope="col">Request ID</th><th scope="col">Research Topic</th><th scope="col">Date Received</th><th scope="col">Status</th></tr></thead>
+            <tbody id="myRequestRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- V3 IMPROVEMENT 2: validated online request form and accessible success feedback -->
+    <section id="contact">
+      <div class="container">
+        <div class="row justify-content-center"><div class="col-lg-8">
+          <h2 class="section-heading text-center">Submit an Investment Research Request</h2>
+          <p class="text-center">Complete this online form to create a request and receive an ID for tracking in this browser.</p>
+          <div class="notice mb-4"><strong>Browser-only prototype:</strong> Please use sample information, not personal or confidential financial details. Requests are stored on this device only and are not delivered to a research team.</div>
+          <form id="researchForm" novalidate>
+            <div class="mb-3">
+              <label for="researchTopic" class="form-label">Research Topic <span aria-hidden="true">*</span></label>
+              <select id="researchTopic" class="form-select" required aria-describedby="topicError">
+                <option value="">Select a topic</option>
+                <option>Stock Analysis</option><option>Industry Research</option><option>Market Trends</option><option>Investment Risk</option><option>Other Research</option>
+              </select>
+              <div id="topicError" class="invalid-feedback">Please select a research topic.</div>
+            </div>
+            <div class="mb-3">
+              <label for="requestDetails" class="form-label">Research Request Details <span aria-hidden="true">*</span></label>
+              <textarea id="requestDetails" class="form-control" rows="4" minlength="15" maxlength="1000" aria-describedby="detailsHelp detailsError" placeholder="Describe the research question without sharing private financial information." required></textarea>
+              <div id="detailsHelp" class="form-text">Enter at least 15 characters (up to 1,000). Do not include account numbers or personal details.</div>
+              <div id="detailsError" class="invalid-feedback">Please enter a research question of at least 15 characters.</div>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit Request</button>
+            <div id="formMessage" class="mt-3" role="status" aria-live="polite" aria-atomic="true"></div>
+            <p id="storageNotice" class="small mt-3" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Original feature: contact information and footer -->
+  <footer><div class="container text-center">
+    <h2 class="h5">Finance Research Center</h2>
+    <p>Supporting customers with investment research and financial market information.</p>
+    <p>Contact: Finance Research Team (contact details to be added before launch)</p>
+    <p class="small">For demonstration purposes only. This website does not deliver requests to a company or provide personalized investment advice.</p>
+    <p class="mb-0">&copy; <span id="currentYear"></span> Finance Research Center. All rights reserved.</p>
+  </div></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    "use strict";
+    // FIXED V2: button handlers run once the page elements exist, before the closing body.
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+    const STORAGE_KEY = "investment_research_requests_v2";
+    const stages = ["Submitted", "Under Review", "In Progress", "Completed"];
+    // NEW FEATURE: preloaded realistic (fictional) requests that work without setup.
+    const examples = {
+      "REQ-001": { id: "REQ-001", topic: "Technology Stock Analysis", details: "Compare revenue growth and valuation trends for major semiconductor companies.", submittedAt: "2026-10-20T12:00:00", stage: 1, sample: true },
+      "REQ-002": { id: "REQ-002", topic: "Energy Sector Performance", details: "Research quarterly performance and outlook for the US renewable energy sector.", submittedAt: "2026-10-22T12:00:00", stage: 2, sample: true },
+      "REQ-003": { id: "REQ-003", topic: "Market Risk Research", details: "Summarize the impact of interest rate changes on diversified stock portfolios.", submittedAt: "2026-10-24T12:00:00", stage: 0, sample: true },
+      "REQ-004": { id: "REQ-004", topic: "Industry Research", details: "Provide an overview of banking industry earnings and major drivers.", submittedAt: "2026-10-18T12:00:00", stage: 3, sample: true }
+    };
+    const form = document.getElementById("researchForm");
+    const formMessage = document.getElementById("formMessage");
+    const statusMessage = document.getElementById("statusMessage");
+    const statusDetails = document.getElementById("statusDetails");
+    let activeId = null;
+    // V3 IMPROVEMENT 1: memory-first store, with localStorage as optional persistence.
+    // All reads use this in-memory copy, preventing lost writes when localStorage is
+    // blocked, read-only, throws an exception, or returns malformed JSON.
+    // Persistence is available only when a test write AND read both succeed.
+    let memoryRequests = {};
+    let persistentStorage = false;
+    const storageNotice = document.getElementById("storageNotice");
+    function safeObject(value) {
+      return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+    }
+    function initializeStorage() {
+      try {
+        const probe = STORAGE_KEY + "_probe";
+        localStorage.setItem(probe, "ok");
+        if (localStorage.getItem(probe) !== "ok") throw new Error("Storage readback failed");
+        localStorage.removeItem(probe);
+        const storedText = localStorage.getItem(STORAGE_KEY);
+        memoryRequests = storedText === null ? {} : safeObject(JSON.parse(storedText));
+        persistentStorage = true;
+      } catch (error) {
+        persistentStorage = false;
+        memoryRequests = {};
+      }
+      updateStorageNotice();
+    }
+    function updateStorageNotice() {
+      storageNotice.hidden = persistentStorage;
+      if (!persistentStorage) {
+        storageNotice.className = "alert alert-warning small mt-3";
+        storageNotice.textContent = "Temporary session mode: browser storage is unavailable. Requests work during this visit, but will disappear after you close or reload this page. Copy your tracking ID now.";
+      }
+    }
+    function readSaved() { return memoryRequests; }
+    function readRequests() { return { ...examples, ...memoryRequests }; }
+    function saveRequests(requests) {
+      memoryRequests = { ...safeObject(requests) }; // always commit in memory first
+      if (persistentStorage) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(memoryRequests));
+          if (localStorage.getItem(STORAGE_KEY) !== JSON.stringify(memoryRequests)) {
+            throw new Error("Storage verification failed");
+          }
+        } catch (error) {
+          persistentStorage = false;
+          updateStorageNotice();
+        }
+      }
+    }
+    function generateId(requests) {
+      // Avoid crypto.getRandomValues, which can fail on some local-file environments.
+      let id;
+      do { id = "REQ-" + Date.now().toString(36).toUpperCase() + "-" + Math.floor(Math.random() * 100000).toString().padStart(5, "0"); }
+      while (Object.prototype.hasOwnProperty.call(requests, id));
+      return id;
+    }
+    function addCell(row, value) {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.appendChild(cell);
+      return cell;
+    }
+    function renderTable(target, requests) {
+      const tbody = document.getElementById(target);
+      tbody.replaceChildren();
+      if (!requests.length) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 4;
+        td.textContent = "No requests submitted here yet. Try the form below.";
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+      requests.forEach(request => {
+        const row = document.createElement("tr");
+        const idCell = document.createElement("td");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "btn btn-link p-0 fw-bold text-start";
+        button.textContent = request.id;
+        button.setAttribute("aria-label", "Check status of " + request.id);
+        button.addEventListener("click", () => lookup(request.id));
+        idCell.appendChild(button);
+        row.appendChild(idCell);
+        addCell(row, request.topic);
+        addCell(row, new Date(request.submittedAt).toLocaleDateString());
+        addCell(row, stages[request.stage] || "Submitted");
+        tbody.appendChild(row);
+      });
+    }
+    function renderTables() {
+      const saved = readSaved();
+      renderTable("sampleRows", Object.keys(examples).map(id => readRequests()[id]));
+      renderTable("myRequestRows", Object.values(saved).filter(r => !r.sample).reverse());
+    }
+    function lookup(id) {
+      document.getElementById("lookupId").value = id;
+      showRequest(id);
+      document.getElementById("updates").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // V3 IMPROVEMENT 2: Validate topic and trimmed research description,
+    // show inline errors, then display an accessible success message and tracking ID.
+    const topicInput = document.getElementById("researchTopic");
+    const detailsInput = document.getElementById("requestDetails");
+    function validateRequest() {
+      const topicValid = topicInput.value !== "";
+      const detailsValid = detailsInput.value.trim().length >= 15 && detailsInput.value.trim().length <= 1000;
+      topicInput.classList.toggle("is-invalid", !topicValid);
+      topicInput.setAttribute("aria-invalid", String(!topicValid));
+      detailsInput.classList.toggle("is-invalid", !detailsValid);
+      detailsInput.setAttribute("aria-invalid", String(!detailsValid));
+      return topicValid && detailsValid;
+    }
+    [topicInput, detailsInput].forEach(input => {
+      input.addEventListener(input === topicInput ? "change" : "input", () => {
+        if (input.classList.contains("is-invalid")) validateRequest();
+      });
+    });
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+      formMessage.replaceChildren();
+      formMessage.className = "mt-3";
+      if (!validateRequest()) {
+        formMessage.className = "alert alert-danger mt-3";
+        formMessage.textContent = "Please correct the highlighted fields before submitting your request.";
+        (!topicInput.value ? topicInput : detailsInput).focus();
+        return;
+      }
+      const saved = { ...readSaved() };
+      const id = generateId(readRequests());
+      saved[id] = {
+        id, topic: topicInput.value, details: detailsInput.value.trim(),
+        submittedAt: new Date().toISOString(), stage: 0
+      };
+      saveRequests(saved);
+      formMessage.className = "alert alert-success mt-3 request-result";
+      const title = document.createElement("strong");
+      title.textContent = "Request successfully created!";
+      const message = document.createElement("p");
+      message.className = "mt-2 mb-2";
+      message.textContent = "Your tracking ID is " + id + ". Current status: Submitted.";
+      const track = document.createElement("button");
+      track.type = "button";
+      track.className = "btn btn-outline-success btn-sm";
+      track.textContent = "Check This Request's Status";
+      track.addEventListener("click", () => lookup(id));
+      formMessage.append(title, message, track);
+      form.reset();
+      [topicInput, detailsInput].forEach(input => {
+        input.classList.remove("is-invalid");
+        input.removeAttribute("aria-invalid");
+      });
+      renderTables();
+    });
+
+    // NEW FEATURE 2: Check Status retrieves a request and displays its four-step progress.
+    function showRequest(rawId) {
+      const id = rawId.trim().toUpperCase();
+      const request = readRequests()[id];
+      activeId = null;
+      statusDetails.hidden = true;
+      statusMessage.className = "";
+      statusMessage.textContent = "";
+      if (!request) {
+        statusMessage.className = "alert alert-warning";
+        statusMessage.textContent = "Request ID not found. Try sample ID REQ-001, REQ-002, REQ-003, or REQ-004.";
+        return;
+      }
+      activeId = id;
+      const stage = Number(request.stage) || 0;
+      document.getElementById("resultId").textContent = request.id;
+      document.getElementById("resultTopic").textContent = request.topic;
+      document.getElementById("resultDate").textContent = new Date(request.submittedAt).toLocaleString();
+      document.getElementById("resultStatus").textContent = stages[stage];
+      const workflow = document.getElementById("resultWorkflow");
+      workflow.replaceChildren();
+      stages.forEach((label, index) => {
+        const li = document.createElement("li");
+        li.textContent = (index + 1) + ". " + label + (index < stage ? " (done)" : index === stage ? " (current)" : "");
+        if (index < stage) li.className = "complete";
+        if (index === stage) { li.className = "current"; li.setAttribute("aria-current", "step"); }
+        workflow.appendChild(li);
+      });
+      document.getElementById("advanceButton").disabled = stage >= stages.length - 1;
+      statusDetails.hidden = false;
+    }
+    document.getElementById("lookupForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      showRequest(document.getElementById("lookupId").value);
+    });
+    // Demo only: advance progress to prove the status display actually updates.
+    document.getElementById("advanceButton").addEventListener("click", function() {
+      if (!activeId) return;
+      const request = readRequests()[activeId];
+      if (!request || request.stage >= stages.length - 1) return;
+      const saved = readSaved();
+      saved[activeId] = { ...request, stage: request.stage + 1 };
+      saveRequests(saved);
+      showRequest(activeId);
+      renderTables();
+    });
+    initializeStorage();
+    renderTables();
+  </script>
+</body>
+</html>
