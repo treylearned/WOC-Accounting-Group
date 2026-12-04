@@ -1,6 +1,6 @@
 # Lab 3 · WOC Mobile Expense Submission
 
-[Open the Thunkable project share link](https://x.thunkable.com/copy/bc7f307ac17f90d037e5128e305eb659).
+[Open the Thunkable project share link](https://x.thunkable.com/copy/0dca6663643b59f3675a757b34a686af).
 
 The prototype gives employees one place to enter their name, department, expense amount, and category. After submission, it displays the expense details and reminds employees to attach their receipt within 24 hours.
 
