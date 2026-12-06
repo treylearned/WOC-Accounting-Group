@@ -14,6 +14,7 @@ Our team recommends a standardized digital intake process that captures consiste
 
 | Lab | Artifact | What to review |
 | --- | --- | --- |
+| 2 · Tableau dashboard | [Workbook, screenshot, and reflection](lab2-tableau/) | Track D expense reconciliation by department and status, plus receipt coverage. |
 | 3 · Mobile app | [Thunkable prototype and screenshots](lab3-mobile-app/) | The WOC expense submission form and the confirmation screen with a receipt reminder. |
 | 7 · Web app | [HTML drafts and supporting evidence](lab7-web-app/) | Three versions of the Investment Research Request Center. The report documents the progression from a manual baseline to request intake and tracking, then adds validation and more reliable browser storage. |
 | 8 · AI social media assistant | [Project instructions and evidence](Lab8_AI_Social_Media_Assistant_Evidence.pdf) | An Atlanta Braves case exercise showing how structured inputs and organizational guidance shape AI-generated social media content. |
